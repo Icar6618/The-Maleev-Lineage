@@ -3,7 +3,6 @@ import {
   TreePine,
   Users,
   Layers,
-  Sparkles,
   ChevronRight,
   ChevronLeft,
   Check,
@@ -682,7 +681,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
                 onClick={handleFinish}
                 className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f59e0b] to-[#b45309] hover:from-[#fbbf24] hover:to-[#d97706] text-slate-950 text-xs font-['Cinzel'] font-bold shadow-lg shadow-[#d4af37]/30 transition cursor-pointer"
               >
-                <Sparkles className="w-4 h-4" />
+                <TreePine className="w-4 h-4" />
                 <span>Виростити Дерево ({totalRelatives} осіб)</span>
               </button>
             )}
