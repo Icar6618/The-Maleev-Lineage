@@ -5,6 +5,8 @@ export type FamilyPatternId = 'compact' | 'classic' | 'dynasty' | 'custom';
 
 export interface FamilyGeneratorConfig {
   familyName: string;
+  motto?: string;
+  theme: 'night' | 'day';
   generations: 2 | 3 | 4 | 5;
   patternId: FamilyPatternId;
   siblingsCount: number;        // 0..4
@@ -389,7 +391,9 @@ export function generateFamilyFromConfig(config: FamilyGeneratorConfig): FamilyD
 
   return {
     title,
-    description: `Цифровий родовід на ${gens} поколінь (${persons.length} родичів). Натисніть на будь-яку картку, щоб заповнити дані.`,
+    description: config.motto?.trim()
+      ? `${config.motto.trim()} • ${gens} поколінь (${persons.length} осіб)`
+      : `Цифровий родовід на ${gens} поколінь (${persons.length} родичів). Натисніть на будь-яку картку, щоб заповнити дані.`,
     lastUpdated: new Date().toISOString().split('T')[0],
     persons: synchronizeRelations(persons),
   };

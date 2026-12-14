@@ -2,7 +2,7 @@ import type { FamilyData, Person } from '../types/family';
 import { initialFamilyData } from '../data/initialData';
 
 const STORAGE_KEY = 'family_tree_data_v5';
-const SETUP_DONE_KEY = 'family_tree_setup_done_v1';
+const SETUP_DONE_KEY = 'family_tree_setup_done_v2';
 
 export function hasCompletedSetup(): boolean {
   try {

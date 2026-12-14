@@ -178,6 +178,13 @@ export function App() {
     const generated = generateFamilyFromConfig(config);
     setFamilyData(generated);
     saveFamilyData(generated);
+    const nextNight = config.theme === 'night';
+    setIsNight(nextNight);
+    try {
+      localStorage.setItem('maleev_lineage_theme', nextNight ? 'night' : 'day');
+    } catch (e) {
+      console.error(e);
+    }
     markSetupCompleted();
     setSelectedPerson(null);
     setCurrentView('tree');
