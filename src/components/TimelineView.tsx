@@ -67,7 +67,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
       {/* Intro */}
       <div className="text-center mb-12">
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-100">
-          Хронологія Роду Малеєвих
+          Хронологія Роду
         </h2>
         <p className="text-sm text-slate-400 mt-2 max-w-lg mx-auto">
           Хронологічний літопис народжень, етапів та ключових подій у житті нашої родини крізь десятиліття.

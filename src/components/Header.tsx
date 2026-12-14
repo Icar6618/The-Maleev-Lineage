@@ -85,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
               <p className="text-[11px] sm:text-xs text-[#d4af37]/70 hidden md:flex items-center gap-1.5 truncate font-serif italic">
                 <Shield className="w-3.5 h-3.5 text-[#d4af37] inline" />
-                <span>The Maleev Lineage • Дерево Роду та Фамільний Літопис</span>
+                <span>Дерево Роду та Фамільний Літопис</span>
               </p>
             </div>
           </div>

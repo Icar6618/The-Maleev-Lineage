@@ -59,6 +59,11 @@ export function App() {
     });
   };
 
+  // Dynamic browser tab title
+  useEffect(() => {
+    document.title = familyData.title ? `${familyData.title} | Дерево Роду` : 'Дерево Роду';
+  }, [familyData.title]);
+
   // Synchronize on startup if needed
   useEffect(() => {
     const synchronized = synchronizeRelations(familyData.persons);

@@ -328,7 +328,7 @@ export const PersonFormModal: React.FC<PersonFormModalProps> = ({
                 type="text"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
-                placeholder="напр. Малеєв"
+                placeholder="напр. Коваленко"
                 className="w-full px-3.5 py-2.5 bg-[#120b06] border border-[#d4af37]/40 focus:border-[#ffd700] rounded-xl text-base sm:text-sm text-[#fffbeb] placeholder-[#a89078]/50 focus:outline-none"
               />
             </div>

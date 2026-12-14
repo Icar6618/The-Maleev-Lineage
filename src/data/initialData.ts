@@ -3,7 +3,7 @@ import { VIKTOR_AUDIO_DATA_URL } from './viktorAudio';
 import { VIKTOR_AVATAR_DATA_URL, VIKTOR_INITIAL_PHOTOS } from './viktorPhotos';
 
 export const initialFamilyData: FamilyData = {
-  title: 'Родовід Малеєвих',
+  title: 'Дерево Роду',
   description: 'Родовід на 4 покоління: Пращури під землею, Дідусі на землі, Батьки на стовбурі, Нащадки на верхівці.',
   lastUpdated: new Date().toISOString().split('T')[0],
   persons: [

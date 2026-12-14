@@ -222,7 +222,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
                     type="text"
                     value={config.familyName}
                     onChange={(e) => setConfig((prev) => ({ ...prev, familyName: e.target.value }))}
-                    placeholder="Наприклад: Коваленків, Шевченків, Малеєвих..."
+                    placeholder="Наприклад: Коваленків, Шевченків..."
                     autoFocus
                     className="w-full px-4 py-3.5 rounded-2xl bg-[#1c140d] border border-[#d4af37]/45 focus:border-[#ffd700] focus:outline-none text-base text-[#fffbeb] placeholder-[#d4af37]/35 font-serif shadow-inner transition"
                   />
@@ -490,7 +490,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
             onClick={onUseDemo}
             className="text-xs text-[#d4af37]/75 hover:text-[#ffd700] underline underline-offset-4 font-serif transition cursor-pointer"
           >
-            Відкрити готовий приклад (Родовід Малеєвих)
+            Відкрити готовий приклад
           </button>
 
           <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
