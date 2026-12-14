@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   TreePine,
   Users,
@@ -71,6 +71,15 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
   canCancel = false,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  // Always scroll to the top when moving between quiz steps
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+    window.scrollTo(0, 0);
+  }, [step]);
   const [config, setConfig] = useState<FamilyGeneratorConfig>({
     familyName: '',
     motto: '',
@@ -126,7 +135,10 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-gradient-to-b from-[#030712] via-[#081022] to-[#120d08] text-[#fef3c7] flex items-center justify-center p-3 sm:p-6">
+    <div
+      ref={scrollContainerRef}
+      className="fixed inset-0 z-50 overflow-y-auto bg-gradient-to-b from-[#030712] via-[#081022] to-[#120d08] text-[#fef3c7] flex items-start sm:items-center justify-center p-3 sm:p-6"
+    >
       {/* Ambient Cosmic & Gold Glow */}
       <div
         className="fixed inset-0 pointer-events-none"
