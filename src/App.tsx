@@ -5,8 +5,13 @@ import {
   saveFamilyData, 
   resetFamilyData, 
   synchronizeRelations,
-  exportDataAsJson 
+  exportDataAsJson,
+  hasCompletedSetup,
+  markSetupCompleted
 } from './utils/storage';
+import { generateFamilyFromConfig, type FamilyGeneratorConfig } from './utils/familyGenerator';
+import { LoadingScreen } from './components/LoadingScreen';
+import { SetupWizard } from './components/SetupWizard';
 import { Header } from './components/Header';
 import { TreeView } from './components/TreeView';
 import { CardsView } from './components/CardsView';
@@ -19,6 +24,8 @@ import { Heart, ExternalLink, TreePine } from 'lucide-react';
 
 export function App() {
   const [familyData, setFamilyData] = useState<FamilyData>(() => loadFamilyData());
+  const [isLoading, setIsLoading] = useState(true);
+  const [isWizardOpen, setIsWizardOpen] = useState<boolean>(() => !hasCompletedSetup());
   const [currentView, setCurrentView] = useState<ViewMode>('tree');
   const [searchQuery, setSearchQuery] = useState('');
   
@@ -159,10 +166,49 @@ export function App() {
     const updated: FamilyData = { ...imported, persons: synchronized };
     setFamilyData(updated);
     saveFamilyData(updated);
+    markSetupCompleted();
+  };
+
+  const handleCompleteWizard = (config: FamilyGeneratorConfig) => {
+    const generated = generateFamilyFromConfig(config);
+    setFamilyData(generated);
+    saveFamilyData(generated);
+    markSetupCompleted();
+    setSelectedPerson(null);
+    setCurrentView('tree');
+    setIsWizardOpen(false);
+  };
+
+  const handleUseDemo = () => {
+    const demo = resetFamilyData();
+    setFamilyData(demo);
+    saveFamilyData(demo);
+    markSetupCompleted();
+    setSelectedPerson(null);
+    setCurrentView('tree');
+    setIsWizardOpen(false);
   };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+      {/* Splash / Loading Screen */}
+      {isLoading && (
+        <LoadingScreen
+          familyTitle={hasCompletedSetup() ? familyData.title : 'Дерево Роду'}
+          onFinish={() => setIsLoading(false)}
+        />
+      )}
+
+      {/* Onboarding / Setup Wizard */}
+      {!isLoading && isWizardOpen && (
+        <SetupWizard
+          onComplete={handleCompleteWizard}
+          onUseDemo={handleUseDemo}
+          canCancel={hasCompletedSetup()}
+          onCancel={() => setIsWizardOpen(false)}
+        />
+      )}
+
       {/* Header */}
       <Header
         currentView={currentView}
@@ -173,6 +219,8 @@ export function App() {
         onExport={() => exportDataAsJson(familyData)}
         onImport={() => setIsExportImportOpen(true)}
         onReset={handleReset}
+        onOpenWizard={() => setIsWizardOpen(true)}
+        familyTitle={familyData.title}
         totalPersons={familyData.persons.length}
         isNight={isNight}
         onToggleTheme={handleToggleTheme}
@@ -225,7 +273,7 @@ export function App() {
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="font-['Cinzel'] font-bold text-sm tracking-wide bg-gradient-to-r from-[#fffbeb] via-[#fef3c7] to-[#d4af37] bg-clip-text text-transparent">
-                Родовід Малеєвих
+                {familyData.title || 'Дерево Роду'}
               </span>
               <span className="text-[#d4af37]/50">⚜</span>
               <span className="text-[#d4af37]/80 italic">

@@ -26,6 +26,8 @@ interface HeaderProps {
   onExport: () => void;
   onImport: () => void;
   onReset: () => void;
+  onOpenWizard: () => void;
+  familyTitle: string;
   totalPersons: number;
   isNight: boolean;
   onToggleTheme: () => void;
@@ -40,6 +42,8 @@ export const Header: React.FC<HeaderProps> = ({
   onExport,
   onImport,
   onReset,
+  onOpenWizard,
+  familyTitle,
   totalPersons,
   isNight,
   onToggleTheme,
@@ -73,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="font-['Cinzel'] font-bold text-base sm:text-xl md:text-2xl tracking-wide bg-gradient-to-r from-[#fffbeb] via-[#fef3c7] to-[#d4af37] bg-clip-text text-transparent truncate drop-shadow">
-                  Родовід Малеєвих
+                  {familyTitle || 'Дерево Роду'}
                 </h1>
                 <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#991b1b]/20 border border-[#d4af37]/40 text-[#fef3c7] text-[10px] sm:text-xs font-serif font-bold shadow-sm">
                   <span>{totalPersons} осіб</span>
@@ -173,6 +177,17 @@ export const Header: React.FC<HeaderProps> = ({
                     <div className="px-3 py-1.5 text-[10px] font-['Cinzel'] uppercase tracking-wider text-[#d4af37] border-b border-[#d4af37]/20 mb-1">
                       Архівні Грамоти
                     </div>
+                    <button
+                      onClick={() => {
+                        setIsDataMenuOpen(false);
+                        onOpenWizard();
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs text-[#ffd700] hover:bg-[#d4af37]/15 rounded-xl transition cursor-pointer font-serif font-semibold"
+                    >
+                      <Sparkles className="w-4 h-4 text-[#ffd700]" />
+                      Створити новий родовід
+                    </button>
+                    <div className="h-px bg-[#d4af37]/20 my-1" />
                     <button
                       onClick={() => {
                         setIsDataMenuOpen(false);

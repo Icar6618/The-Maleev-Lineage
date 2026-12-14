@@ -2,6 +2,23 @@ import type { FamilyData, Person } from '../types/family';
 import { initialFamilyData } from '../data/initialData';
 
 const STORAGE_KEY = 'the_maleev_lineage_data_v4';
+const SETUP_DONE_KEY = 'family_tree_setup_done_v1';
+
+export function hasCompletedSetup(): boolean {
+  try {
+    return localStorage.getItem(SETUP_DONE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function markSetupCompleted(): void {
+  try {
+    localStorage.setItem(SETUP_DONE_KEY, 'true');
+  } catch (e) {
+    console.error(e);
+  }
+}
 
 export function loadFamilyData(): FamilyData {
   try {
@@ -9,40 +26,6 @@ export function loadFamilyData(): FamilyData {
     if (!raw) return initialFamilyData;
     const parsed = JSON.parse(raw);
     if (parsed && Array.isArray(parsed.persons)) {
-      // Merge in any missing persons (such as great-grandparents)
-      const existingIds = new Set(parsed.persons.map((p: Person) => p.id));
-      const missing = initialFamilyData.persons.filter(p => !existingIds.has(p.id));
-      if (missing.length > 0) {
-        parsed.persons = [...missing, ...parsed.persons];
-        // Ensure grandfather/grandmother have their fatherId/motherId linked
-        initialFamilyData.persons.forEach(initP => {
-          const match = parsed.persons.find((p: Person) => p.id === initP.id);
-          if (match) {
-            if (initP.fatherId && !match.fatherId) match.fatherId = initP.fatherId;
-            if (initP.motherId && !match.motherId) match.motherId = initP.motherId;
-          }
-        });
-        saveFamilyData(parsed);
-      }
-
-      // Ensure Viktor's profile details, avatar, photos, and audio message are present
-      const pMe = parsed.persons.find((p: Person) => p.id === 'p-me');
-      const initMe = initialFamilyData.persons.find(p => p.id === 'p-me');
-      if (pMe && initMe) {
-        let changed = false;
-        if (!pMe.firstName) { pMe.firstName = initMe.firstName; changed = true; }
-        if (!pMe.lastName) { pMe.lastName = initMe.lastName; changed = true; }
-        if (!pMe.middleName && initMe.middleName) { pMe.middleName = initMe.middleName; changed = true; }
-        if (!pMe.birthDate && initMe.birthDate) { pMe.birthDate = initMe.birthDate; changed = true; }
-        if (!pMe.birthPlace && initMe.birthPlace) { pMe.birthPlace = initMe.birthPlace; changed = true; }
-        if (!pMe.profession && initMe.profession) { pMe.profession = initMe.profession; changed = true; }
-        if (!pMe.favoriteQuote && initMe.favoriteQuote) { pMe.favoriteQuote = initMe.favoriteQuote; changed = true; }
-        if (!pMe.audioUrl && initMe.audioUrl) { pMe.audioUrl = initMe.audioUrl; changed = true; }
-        if (!pMe.avatarUrl || pMe.avatarUrl.length < 50) { pMe.avatarUrl = initMe.avatarUrl; changed = true; }
-        if (!pMe.photos || pMe.photos.length === 0) { pMe.photos = initMe.photos; changed = true; }
-        if (changed) saveFamilyData(parsed);
-      }
-
       return parsed;
     }
   } catch (e) {
