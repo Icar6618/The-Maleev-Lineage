@@ -490,7 +490,7 @@ export const SetupWizard: React.FC<SetupWizardProps> = ({
             onClick={onUseDemo}
             className="text-xs text-[#d4af37]/75 hover:text-[#ffd700] underline underline-offset-4 font-serif transition cursor-pointer"
           >
-            Відкрити готовий приклад
+            Швидкий старт (стандартний шаблон на 4 покоління)
           </button>
 
           <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">

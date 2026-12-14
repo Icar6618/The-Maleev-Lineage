@@ -34,7 +34,7 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `maleev-lineage-${new Date().toISOString().split('T')[0]}.json`;
+    a.download = `family-tree-${new Date().toISOString().split('T')[0]}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };

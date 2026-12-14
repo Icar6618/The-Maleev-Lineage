@@ -1,7 +1,7 @@
 import type { FamilyData, Person } from '../types/family';
 import { initialFamilyData } from '../data/initialData';
 
-const STORAGE_KEY = 'the_maleev_lineage_data_v4';
+const STORAGE_KEY = 'family_tree_data_v5';
 const SETUP_DONE_KEY = 'family_tree_setup_done_v1';
 
 export function hasCompletedSetup(): boolean {
@@ -22,7 +22,7 @@ export function markSetupCompleted(): void {
 
 export function loadFamilyData(): FamilyData {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('the_maleev_lineage_data_v3');
+    const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return initialFamilyData;
     const parsed = JSON.parse(raw);
     if (parsed && Array.isArray(parsed.persons)) {
@@ -57,7 +57,7 @@ export function exportDataAsJson(data: FamilyData): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `maleev-lineage-${new Date().toISOString().split('T')[0]}.json`;
+  a.download = `family-tree-${new Date().toISOString().split('T')[0]}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }

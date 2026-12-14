@@ -1,6 +1,4 @@
 import type { FamilyData } from '../types/family';
-import { VIKTOR_AUDIO_DATA_URL } from './viktorAudio';
-import { VIKTOR_AVATAR_DATA_URL, VIKTOR_INITIAL_PHOTOS } from './viktorPhotos';
 
 export const initialFamilyData: FamilyData = {
   title: 'Дерево Роду',
@@ -301,29 +299,21 @@ export const initialFamilyData: FamilyData = {
     // ПОКОЛІННЯ 4: Я ТА МІЙ БРАТ (НА ВЕРХІВЦІ КРОНИ)
     // ========================================================
 
-    // Я (Віктор Малеєв)
+    // Я
     {
       id: 'p-me',
-      roleLabel: 'Син',
-      firstName: 'Віктор',
-      lastName: 'Малеєв',
-      middleName: 'Вікторович',
+      roleLabel: 'Я',
+      firstName: '',
+      lastName: '',
       gender: 'male',
       isLiving: true,
       generation: 4,
-      birthDate: '2003',
-      birthPlace: 'Дніпро',
-      profession: 'Музичкант, дизайнер',
-      favoriteQuote: 'Життя в кредит',
-      avatarUrl: VIKTOR_AVATAR_DATA_URL,
-      photos: VIKTOR_INITIAL_PHOTOS,
       branch: 'Основна гілка',
       fatherId: 'p-father',
       motherId: 'p-mother',
-      audioUrl: VIKTOR_AUDIO_DATA_URL,
       spouseIds: [],
       childrenIds: [],
-      tags: ['Я', 'Основна гілка', 'Віктор']
+      tags: ['Я', 'Основна гілка']
     },
 
     // Мій брат
